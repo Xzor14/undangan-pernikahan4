@@ -1,0 +1,1933 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Undangan Pernikahan Andi & Siti">
+    <title>Undangan Pernikahan - Andi & Siti</title>
+    
+    <!-- Preload critical resources -->
+    <link rel="preload" href="assets/images/backgrounds/invitation-bg.jpg" as="image">
+    <link rel="preload" href="css/invitation.css" as="style">
+    <link rel="preload" href="https://unpkg.com/aos@2.3.1/dist/aos.css" as="style">
+    
+    <!-- AOS Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&family=Dancing+Script:wght@400;500;600;700&family=Cormorant+Garamond:wght@300;400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/invitation.css">
+    <link rel="stylesheet" href="css/aos-custom.css">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="assets/images/favicon.ico">
+    
+    <style>
+        /* Gallery Styles - FIXED */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+            padding: 20px 0;
+            min-height: 400px;
+        }
+        
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 12px;
+            cursor: pointer;
+            height: 300px;
+            opacity: 1 !important;
+            transform: scale(1) !important;
+            transition: all 0.4s ease;
+            animation: fadeInScale 0.6s ease-out forwards;
+            display: block !important;
+        }
+        
+        .gallery-img-wrapper {
+            width: 100%;
+            height: 100%;
+            position: relative;
+        }
+        
+        .gallery-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0,0,0,0.8));
+            padding: 20px;
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+        }
+        
+        .gallery-item:hover .gallery-overlay {
+            transform: translateY(0);
+        }
+        
+        .gallery-item:hover .gallery-img {
+            transform: scale(1.1);
+        }
+        
+        .gallery-caption h4 {
+            color: white;
+            margin: 0 0 5px 0;
+            font-size: 1.1rem;
+        }
+        
+        .gallery-caption p {
+            color: rgba(255,255,255,0.8);
+            font-size: 0.9rem;
+            margin: 0;
+        }
+        
+        .gallery-zoom {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: rgba(255,215,0,0.9);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #0a2e1c;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .gallery-item:hover .gallery-zoom {
+            opacity: 1;
+        }
+        
+        @keyframes fadeInScale {
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* Gallery Filter */
+        .gallery-filter {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .filter-btn {
+            padding: 8px 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            color: white;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .filter-btn.active,
+        .filter-btn:hover {
+            background: linear-gradient(135deg, #ffd700, #ffed4e);
+            color: #0a2e1c;
+            transform: translateY(-2px);
+        }
+        
+        /* Lightbox Modal */
+        .lightbox-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 100000;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        
+        .lightbox-modal.active {
+            display: flex;
+            opacity: 1;
+        }
+        
+        .lightbox-content {
+            position: relative;
+            max-width: 90%;
+            max-height: 90%;
+            text-align: center;
+        }
+        
+        #lightboxImage {
+            max-width: 100%;
+            max-height: 70vh;
+            border-radius: 10px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+        }
+        
+        .lightbox-close {
+            position: absolute;
+            top: -50px;
+            right: 0;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 40px;
+            cursor: pointer;
+            transition: color 0.3s;
+            z-index: 100001;
+        }
+        
+        .lightbox-close:hover {
+            color: #ffd700;
+        }
+        
+        .lightbox-prev,
+        .lightbox-next {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255, 215, 0, 0.3);
+            border: none;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            font-size: 24px;
+            cursor: pointer;
+            transition: all 0.3s;
+            z-index: 100001;
+        }
+        
+        .lightbox-prev {
+            left: 20px;
+        }
+        
+        .lightbox-next {
+            right: 20px;
+        }
+        
+        .lightbox-prev:hover,
+        .lightbox-next:hover {
+            background: #ffd700;
+            color: #0a2e1c;
+        }
+        
+        .lightbox-caption {
+            text-align: center;
+            color: white;
+            margin-top: 20px;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.7);
+            border-radius: 10px;
+        }
+
+        /* SCROLL MAGIC ANIMATIONS */
+        .scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: transparent;
+            z-index: 10000;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 215, 0, 0.1);
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #ffd700, #ffed4e);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        /* Navigation Sticky Effect */
+        .main-nav.sticky {
+            background: rgba(255, 255, 255, 0.98) !important;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 5px 30px rgba(0, 0, 0, 0.1) !important;
+            animation: slideDown 0.3s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        /* Scroll Animations */
+        [data-animate] {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .animate-in {
+            opacity: 1 !important;
+            transform: translateY(0) !important;
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInScale {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* Floating Animation */
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-20px) rotate(5deg);
+            }
+        }
+
+        .floating-element {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        /* Heart Beat Animation */
+        @keyframes heartbeat {
+            0% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.1);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        .heart-divider .fa-heart {
+            animation: heartbeat 1.5s infinite;
+        }
+
+        /* Shine Effect */
+        @keyframes shine {
+            0% {
+                transform: translateX(-100%) rotate(45deg);
+            }
+            100% {
+                transform: translateX(100%) rotate(45deg);
+            }
+        }
+
+        .btn-primary, .btn-secondary {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary:after, .btn-secondary:after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(
+                to right,
+                transparent 20%,
+                rgba(255, 255, 255, 0.3) 50%,
+                transparent 80%
+            );
+            transform: rotate(45deg);
+            animation: shine 3s infinite;
+        }
+
+        /* Page Load Animation */
+        .page-load-animation {
+            animation: pageLoad 1.2s ease-out;
+        }
+
+        @keyframes pageLoad {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Section Entrance Animation */
+        .section-container {
+            animation: sectionEntrance 0.8s ease-out;
+        }
+
+        @keyframes sectionEntrance {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Hover Effects */
+        .couple-card {
+            transition: all 0.4s ease;
+        }
+
+        .couple-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .gallery-item {
+            transition: all 0.4s ease;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.05);
+            z-index: 10;
+        }
+
+        /* Typing Effect */
+        @keyframes typing {
+            from { width: 0 }
+            to { width: 100% }
+        }
+
+        @keyframes blink {
+            50% { border-color: transparent }
+        }
+
+        .typewriter {
+            display: inline-block;
+            overflow: hidden;
+            border-right: 2px solid #ffd700;
+            white-space: nowrap;
+            animation: typing 3.5s steps(40, end), blink 0.75s step-end infinite;
+        }   
+
+        /* FAST LOADING ANIMATION */
+        .loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #0a0a0a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            transition: opacity 0.3s ease;
+        }
+        
+        .loading-content {
+            text-align: center;
+        }
+        
+        .loading-spinner {
+            width: 60px;
+            height: 60px;
+            border: 3px solid rgba(255, 215, 0, 0.3);
+            border-top-color: #ffd700;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            margin: 0 auto 20px;
+        }
+        
+        .loading-text {
+            color: #ffd700;
+            font-family: 'Playfair Display', serif;
+            font-size: 1rem;
+            letter-spacing: 1px;
+        }
+        
+        .loading-text span {
+            animation: dots 1.4s infinite;
+        }
+        
+        .loading-text span:nth-child(2) { animation-delay: 0.2s; }
+        .loading-text span:nth-child(3) { animation-delay: 0.4s; }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        @keyframes dots {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+        
+        /* Hide loading quickly */
+        body.loaded .loading-screen {
+            opacity: 0;
+            pointer-events: none;
+        }
+        
+        /* Background image styles */
+        .page-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -3;
+        }
+        
+        .bg-image {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('assets/images/backgrounds/invitation-bg.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            animation: fadeIn 0.8s ease-out;
+        }
+        
+        .bg-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                135deg,
+                rgba(10, 30, 20, 0.85) 0%,
+                rgba(26, 92, 58, 0.75) 50%,
+                rgba(10, 30, 20, 0.9) 100%
+            );
+        }
+        
+        .bg-pattern {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('assets/images/backgrounds/pattern.png');
+            background-size: 300px;
+            opacity: 0.08;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        /* Initial page state */
+        body {
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        body.loaded {
+            opacity: 1;
+        }
+        
+        /* Tambahkan style untuk foto mempelai */
+        .card-photo {
+            position: relative;
+            margin-bottom: 20px;
+        }
+        
+        .photo-frame {
+            width: 180px;
+            height: 220px;
+            margin: 0 auto;
+            border-radius: 15px;
+            overflow: hidden;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            transform: rotate(-2deg);
+            transition: all 0.5s ease;
+        }
+        
+        .bride-card .photo-frame {
+            transform: rotate(2deg);
+        }
+        
+        .groom-card .photo-frame {
+            transform: rotate(-2deg);
+        }
+        
+        .photo-frame:hover {
+            transform: rotate(0deg) scale(1.05);
+        }
+        
+        .couple-photo {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .photo-frame:hover .couple-photo {
+            transform: scale(1.1);
+        }
+        
+        .photo-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, transparent 70%, rgba(0,0,0,0.5) 100%);
+        }
+        
+        /* Couple Cards Layout */
+        .couple-container {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+            margin-top: 40px;
+        }
+        
+        .couple-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 30px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        .bride-card {
+            align-self: flex-start;
+            margin-right: auto;
+            max-width: 500px;
+        }
+        
+        .groom-card {
+            align-self: flex-end;
+            margin-left: auto;
+            max-width: 500px;
+        }
+        
+        .heart-divider {
+            text-align: center;
+            margin: 40px 0;
+        }
+    </style>
+</head>
+<body>
+    <!-- FAST Loading Screen -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="loading-content">
+            <div class="loading-spinner"></div>
+            <div class="loading-text">
+                Membuka Undangan<span>.</span><span>.</span><span>.</span>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Background Image -->
+    <div class="page-background">
+        <div class="bg-image" id="bgImage"></div>
+        <div class="bg-overlay"></div>
+        <div class="bg-pattern"></div>
+    </div>
+    
+    <!-- Background Elements -->
+    <div class="bg-elements">
+        <div class="bg-particle" style="top: 10%; left: 5%;"></div>
+        <div class="bg-particle" style="top: 20%; right: 10%;"></div>
+        <div class="bg-particle" style="bottom: 30%; left: 15%;"></div>
+        <div class="bg-particle" style="bottom: 20%; right: 5%;"></div>
+    </div>
+    
+    <!-- Navigation -->
+    <nav class="main-nav" id="mainNav">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <span class="nav-heart"><i class="fas fa-heart"></i></span>
+                <span class="nav-text">Andi & Siti</span>
+            </div>
+            
+            <div class="nav-menu">
+                <a href="#hero" class="nav-link active">Home</a>
+                <a href="#couple" class="nav-link">Mempelai</a>
+                <a href="#events" class="nav-link">Acara</a>
+                <a href="#gallery" class="nav-link">Galeri</a>
+                <a href="#rsvp" class="nav-link">RSVP</a>
+                <a href="#wishes" class="nav-link">Ucapan</a>
+            </div>
+            
+            <div class="nav-controls">
+                <button class="nav-control" id="audioToggle">
+                    <i class="fas fa-volume-up"></i>
+                </button>
+                <button class="nav-control" id="themeToggle">
+                    <i class="fas fa-moon"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Hero Section -->
+    <section class="hero-section" id="hero">
+        <div class="hero-container">
+            <!-- Content -->
+            <div class="hero-content">
+                <div class="bismillah-wrapper" data-aos="fade-up" data-aos-duration="800">
+                    <p class="bismillah-arabic">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+                    <p class="bismillah-trans">"Dengan menyebut nama Allah Yang Maha Pengasih lagi Maha Penyayang"</p>
+                </div>
+                
+                <div class="hero-title" data-aos="fade-up" data-aos-delay="200" data-aos-duration="800">
+                    <h1>Pernikahan Kami</h1>
+                    <div class="title-divider">
+                        <span class="divider-line"></span>
+                        <i class="fas fa-heart"></i>
+                        <span class="divider-line"></span>
+                    </div>
+                </div>
+                
+                <div class="couple-display" data-aos="fade-up" data-aos-delay="400" data-aos-duration="800">
+                    <div class="couple-names">
+                        <span class="name-bride">Andi Pratama</span>
+                        <span class="name-amp">&</span>
+                        <span class="name-groom">Siti Nurhaliza</span>
+                    </div>
+                    <p class="couple-subtitle">Akan melangsungkan pernikahan</p>
+                </div>
+                
+                <div class="date-display" data-aos="fade-up" data-aos-delay="600" data-aos-duration="800">
+                    <div class="date-card">
+                        <i class="fas fa-calendar-alt"></i>
+                        <div class="date-info">
+                            <h3>Sabtu, 15 Maret 2026</h3>
+                            <p>08.00 WIB - Selesai</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="countdown-wrapper" data-aos="fade-up" data-aos-delay="800" data-aos-duration="800">
+                    <h3>Menuju Hari Bahagia</h3>
+                    <div class="countdown-timer" id="countdown">
+                        <!-- Countdown will be inserted here -->
+                    </div>
+                </div>
+                
+                <div class="hero-actions" data-aos="fade-up" data-aos-delay="1000" data-aos-duration="800">
+                    <a href="#events" class="btn-primary">
+                        <i class="fas fa-info-circle"></i> Info Acara
+                    </a>
+                    <a href="#rsvp" class="btn-secondary">
+                        <i class="fas fa-check-circle"></i> Konfirmasi Hadir
+                    </a>
+                </div>
+                
+                <div class="scroll-down" data-aos="fade-up" data-aos-delay="1200" data-aos-duration="800">
+                    <span class="scroll-text">Scroll untuk melanjutkan</span>
+                    <div class="scroll-arrow">
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Couple Section -->
+    <section class="couple-section" id="couple">
+        <div class="section-container">
+            <div class="section-header" data-aos="fade-up" data-aos-duration="800">
+                <h2 class="section-title">Pasangan Mempelai</h2>
+                <div class="section-divider">
+                    <span class="divider-line"></span>
+                    <i class="fas fa-heart"></i>
+                    <span class="divider-line"></span>
+                </div>
+                <p class="section-subtitle">"Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri" (QS. Ar-Rum: 21)</p>
+            </div>
+            
+            <div class="couple-container">
+                <!-- Bride Card with Photo -->
+                <div class="couple-card bride-card" data-aos="fade-right" data-aos-delay="200" data-aos-duration="800">
+                    <div class="card-photo">
+                        <div class="photo-frame">
+                            <img src="assets/images/bride.jpg" alt="Siti Nurhaliza" class="couple-photo" onerror="this.src='https://images.unsplash.com/photo-1534528741775-53994a69daeb?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80'">
+                            <div class="photo-overlay"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="card-content">
+                        <div class="card-header">
+                            <h3 class="card-title">Siti Nurhaliza</h3>
+                            <p class="card-subtitle">Putri Pertama</p>
+                        </div>
+                        
+                        <div class="card-body">
+                            <div class="family-info">
+                                <p><strong>Putri dari:</strong></p>
+                                <p>Bapak H. Ahmad Wijaya</p>
+                                <p>&</p>
+                                <p>Ibu Hj. Siti Maryam</p>
+                            </div>
+                            
+                            <div class="contact-info">
+                                <p><i class="fas fa-map-marker-alt"></i> Jl. Mawar No. 123, Jakarta Selatan</p>
+                                <p><i class="fas fa-phone"></i> 0812-3456-7890</p>
+                            </div>
+                        </div>
+                        
+                        <div class="card-footer">
+                            <div class="social-icons">
+                                <a href="#"><i class="fab fa-instagram"></i></a>
+                                <a href="#"><i class="fab fa-whatsapp"></i></a>
+                                <a href="#"><i class="fas fa-envelope"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="card-floral">
+                        <i class="fas fa-leaf"></i>
+                        <i class="fas fa-leaf"></i>
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                </div>
+                
+                <!-- Heart Divider -->
+                <div class="heart-divider" data-aos="zoom-in" data-aos-delay="400" data-aos-duration="800">
+                    <div class="heart-container">
+                        <i class="fas fa-heart"></i>
+                        <div class="heart-rings">
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                        </div>
+                    </div>
+                    <p class="heart-text">Dipersatukan Oleh Cinta</p>
+                </div>
+                
+                <!-- Groom Card with Photo -->
+                <div class="couple-card groom-card" data-aos="fade-left" data-aos-delay="200" data-aos-duration="800">
+                    <div class="card-photo">
+                        <div class="photo-frame">
+                            <img src="assets/images/groom.jpg" alt="Andi Pratama" class="couple-photo" onerror="this.src='https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80'">
+                            <div class="photo-overlay"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="card-content">
+                        <div class="card-header">
+                            <h3 class="card-title">Andi Pratama</h3>
+                            <p class="card-subtitle">Putra Kedua</p>
+                        </div>
+                        
+                        <div class="card-body">
+                            <div class="family-info">
+                                <p><strong>Putra dari:</strong></p>
+                                <p>Bapak H. Bambang Sutrisno</p>
+                                <p>&</p>
+                                <p>Ibu Hj. Ratna Dewi</p>
+                            </div>
+                            
+                            <div class="contact-info">
+                                <p><i class="fas fa-map-marker-alt"></i> Jl. Melati No. 45, Jakarta Timur</p>
+                                <p><i class="fas fa-phone"></i> 0813-4567-8901</p>
+                            </div>
+                        </div>
+                        
+                        <div class="card-footer">
+                            <div class="social-icons">
+                                <a href="#"><i class="fab fa-instagram"></i></a>
+                                <a href="#"><i class="fab fa-whatsapp"></i></a>
+                                <a href="#"><i class="fas fa-envelope"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="card-floral">
+                        <i class="fas fa-leaf"></i>
+                        <i class="fas fa-leaf"></i>
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Events Section -->
+    <section class="events-section" id="events">
+        <div class="section-container">
+            <div class="section-header" data-aos="fade-up" data-aos-duration="800">
+                <h2 class="section-title">Waktu & Tempat</h2>
+                <div class="section-divider">
+                    <span class="divider-line"></span>
+                    <i class="fas fa-heart"></i>
+                    <span class="divider-line"></span>
+                </div>
+                <p class="section-subtitle">Dengan memohon ridho Allah SWT, acara akan dilaksanakan di</p>
+            </div>
+            
+            <div class="events-grid">
+                <!-- Akad Nikah -->
+                <div class="event-card" data-aos="fade-up" data-aos-delay="200" data-aos-duration="800">
+                    <div class="event-icon">
+                        <i class="fas fa-ring"></i>
+                    </div>
+                    
+                    <div class="event-header">
+                        <h3>Akad Nikah</h3>
+                        <div class="event-badge">Penting</div>
+                    </div>
+                    
+                    <div class="event-body">
+                        <div class="event-time">
+                            <i class="fas fa-calendar"></i>
+                            <div>
+                                <h4>Sabtu, 15 Maret 2026</h4>
+                                <p>08.00 - 10.00 WIB</p>
+                            </div>
+                        </div>
+                        
+                        <div class="event-location">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <div>
+                                <h4>Masjid Al-Ikhlas</h4>
+                                <p>Jl. Sudirman No. 789, Jakarta Pusat</p>
+                            </div>
+                        </div>
+                        
+                        <div class="event-details">
+                            <p><i class="fas fa-info-circle"></i> Dress code: Formal Islami</p>
+                            <p><i class="fas fa-users"></i> Terbuka untuk keluarga dan kerabat dekat</p>
+                        </div>
+                    </div>
+                    
+                    <div class="event-footer">
+                        <button class="btn-map" onclick="openMap('akad')">
+                            <i class="fas fa-map"></i> Lihat Peta
+                        </button>
+                        <button class="btn-save" onclick="saveToCalendar('akad')">
+                            <i class="fas fa-calendar-plus"></i> Simpan
+                        </button>
+                    </div>
+                    
+                    <div class="event-decoration">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                </div>
+                
+                <!-- Resepsi -->
+                <div class="event-card" data-aos="fade-up" data-aos-delay="400" data-aos-duration="800">
+                    <div class="event-icon">
+                        <i class="fas fa-glass-cheers"></i>
+                    </div>
+                    
+                    <div class="event-header">
+                        <h3>Resepsi</h3>
+                        <div class="event-badge">Ramah Tamah</div>
+                    </div>
+                    
+                    <div class="event-body">
+                        <div class="event-time">
+                            <i class="fas fa-calendar"></i>
+                            <div>
+                                <h4>Sabtu, 15 Maret 2026</h4>
+                                <p>11.00 - 14.00 WIB</p>
+                            </div>
+                        </div>
+                        
+                        <div class="event-location">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <div>
+                                <h4>Gedung Balai Kartini</h4>
+                                <p>Jl. Gatot Subroto No. 456, Jakarta</p>
+                            </div>
+                        </div>
+                        
+                        <div class="event-details">
+                            <p><i class="fas fa-info-circle"></i> Dress code: Semi Formal</p>
+                            <p><i class="fas fa-users"></i> Terbuka untuk semua tamu undangan</p>
+                            <p><i class="fas fa-car"></i> Parkir tersedia</p>
+                        </div>
+                    </div>
+                    
+                    <div class="event-footer">
+                        <button class="btn-map" onclick="openMap('resepsi')">
+                            <i class="fas fa-map"></i> Lihat Peta
+                        </button>
+                        <button class="btn-save" onclick="saveToCalendar('resepsi')">
+                            <i class="fas fa-calendar-plus"></i> Simpan
+                        </button>
+                    </div>
+                    
+                    <div class="event-decoration">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Map Container -->
+            <div class="map-container" data-aos="fade-up" data-aos-delay="600" data-aos-duration="800">
+                <div class="map-header">
+                    <h3><i class="fas fa-map-marked-alt"></i> Peta Lokasi</h3>
+                    <div class="map-tabs">
+                        <button class="map-tab active" data-location="akad">Akad Nikah</button>
+                        <button class="map-tab" data-location="resepsi">Resepsi</button>
+                    </div>
+                </div>
+                
+                <div class="map-wrapper">
+                    <div class="map-placeholder" id="mapAkad">
+                        <div class="map-overlay">
+                            <h4>Masjid Al-Ikhlas</h4>
+                            <p>Jl. Sudirman No. 789, Jakarta</p>
+                            <button class="btn-directions" onclick="openDirections('akad')">
+                                <i class="fas fa-directions"></i> Petunjuk Arah
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="map-placeholder" id="mapResepsi" style="display: none;">
+                        <div class="map-overlay">
+                            <h4>Gedung Balai Kartini</h4>
+                            <p>Jl. Gatot Subroto No. 456, Jakarta</p>
+                            <button class="btn-directions" onclick="openDirections('resepsi')">
+                                <i class="fas fa-directions"></i> Petunjuk Arah
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="map-info">
+                    <div class="info-item">
+                        <i class="fas fa-car"></i>
+                        <div>
+                            <h5>Parkir</h5>
+                            <p>Tersedia area parkir yang luas</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-wheelchair"></i>
+                        <div>
+                            <h5>Aksesibilitas</h5>
+                            <p>Ramah disabilitas</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-wifi"></i>
+                        <div>
+                            <h5>Fasilitas</h5>
+                            <p>WiFi tersedia</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Gallery Section - FIXED -->
+    <section class="gallery-section" id="gallery">
+        <div class="section-container">
+            <div class="section-header" data-aos="fade-up" data-aos-duration="800">
+                <h2 class="section-title">Galeri Kenangan</h2>
+                <div class="section-divider">
+                    <span class="divider-line"></span>
+                    <i class="fas fa-heart"></i>
+                    <span class="divider-line"></span>
+                </div>
+                <p class="section-subtitle">Momen-momen indah perjalanan cinta kami</p>
+            </div>
+            
+            <!-- Gallery Filter -->
+            <div class="gallery-filter">
+                <button class="filter-btn active" data-filter="all">Semua</button>
+                <button class="filter-btn" data-filter="prewedding">Pre-Wedding</button>
+                <button class="filter-btn" data-filter="engagement">Lamaran</button>
+                <button class="filter-btn" data-filter="couple">Bersama</button>
+            </div>
+            
+            <!-- Gallery Grid -->
+            <div class="gallery-grid" id="galleryGrid">
+                <!-- Gallery items will be loaded here automatically -->
+            </div>
+        </div>
+        
+        <!-- Lightbox Modal -->
+        <div id="lightboxModal" class="lightbox-modal">
+            <div class="lightbox-content">
+                <button class="lightbox-close">&times;</button>
+                <button class="lightbox-prev"><i class="fas fa-chevron-left"></i></button>
+                <button class="lightbox-next"><i class="fas fa-chevron-right"></i></button>
+                <img id="lightboxImage" src="" alt="">
+                <div class="lightbox-caption">
+                    <h3 id="lightboxTitle"></h3>
+                    <p id="lightboxDesc"></p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- RSVP Section -->
+    <section class="rsvp-section" id="rsvp">
+        <div class="section-container">
+            <div class="section-header" data-aos="fade-up" data-aos-duration="800">
+                <h2 class="section-title">Konfirmasi Kehadiran</h2>
+                <div class="section-divider">
+                    <span class="divider-line"></span>
+                    <i class="fas fa-heart"></i>
+                    <span class="divider-line"></span>
+                </div>
+                <p class="section-subtitle">Mohon konfirmasi kehadiran sebelum 10 Maret 2026</p>
+            </div>
+            
+            <div class="rsvp-container" data-aos="fade-up" data-aos-delay="200" data-aos-duration="800">
+                <!-- RSVP Stats -->
+                <div class="rsvp-stats">
+                    <div class="stat-card">
+                        <div class="stat-number" id="totalConfirmed">0</div>
+                        <div class="stat-label">Terkonfirmasi</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="totalAttending">0</div>
+                        <div class="stat-label">Hadir</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="totalMaybe">0</div>
+                        <div class="stat-label">Masih Ragu</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="totalDeclined">0</div>
+                        <div class="stat-label">Tidak Hadir</div>
+                    </div>
+                </div>
+                
+                <!-- RSVP Form -->
+                <div class="rsvp-form">
+                    <div class="form-header">
+                        <h3><i class="fas fa-user-check"></i> Konfirmasi Anda</h3>
+                        <p id="guestGreeting">Halo, [Nama Tamu]</p>
+                    </div>
+                    
+                    <form id="rsvpForm">
+                        <div class="form-group">
+                            <label for="attendance">Kehadiran *</label>
+                            <div class="attendance-options">
+                                <label class="option-card attending">
+                                    <input type="radio" name="attendance" value="hadir" required>
+                                    <div class="option-content">
+                                        <i class="fas fa-check-circle"></i>
+                                        <span>Hadir</span>
+                                    </div>
+                                </label>
+                                <label class="option-card maybe">
+                                    <input type="radio" name="attendance" value="ragu" required>
+                                    <div class="option-content">
+                                        <i class="fas fa-question-circle"></i>
+                                        <span>Masih Ragu</span>
+                                    </div>
+                                </label>
+                                <label class="option-card not-attending">
+                                    <input type="radio" name="attendance" value="tidak" required>
+                                    <div class="option-content">
+                                        <i class="fas fa-times-circle"></i>
+                                        <span>Tidak Hadir</span>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="guestCount">Jumlah Tamu *</label>
+                            <div class="guest-counter">
+                                <button type="button" class="counter-btn" onclick="decrementGuest()">-</button>
+                                <input type="number" id="guestCount" name="guestCount" min="1" max="10" value="1" readonly>
+                                <button type="button" class="counter-btn" onclick="incrementGuest()">+</button>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="message">Ucapan & Doa (Opsional)</label>
+                            <textarea id="message" name="message" rows="4" placeholder="Tuliskan ucapan dan doa untuk kami..."></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn-submit">
+                            <i class="fas fa-paper-plane"></i> Kirim Konfirmasi
+                        </button>
+                    </form>
+                </div>
+                
+                <!-- Gift Info -->
+                <div class="gift-info">
+                    <div class="gift-header">
+                        <h3><i class="fas fa-gift"></i> Kirim Hadiah</h3>
+                        <p>Merupakan kebahagiaan bagi kami</p>
+                    </div>
+                    
+                    <div class="gift-options">
+                        <div class="gift-option">
+                            <i class="fas fa-wallet"></i>
+                            <h4>Transfer Digital</h4>
+                            <p>BCA: 1234567890 (Andi Pratama)</p>
+                            <p>Mandiri: 0987654321 (Siti Nurhaliza)</p>
+                            <button class="btn-copy" onclick="copyText('BCA: 1234567890')">
+                                <i class="fas fa-copy"></i> Salin
+                            </button>
+                        </div>
+                        
+                        <div class="gift-option">
+                            <i class="fas fa-heart"></i>
+                            <h4>Wedding Registry</h4>
+                            <p>Lihat wishlist kami</p>
+                            <a href="#" class="btn-wishlist" target="_blank">
+                                <i class="fas fa-external-link-alt"></i> Kunjungi
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Wishes Section -->
+    <section class="wishes-section" id="wishes">
+        <div class="section-container">
+            <div class="section-header" data-aos="fade-up" data-aos-duration="800">
+                <h2 class="section-title">Ucapan & Doa</h2>
+                <div class="section-divider">
+                    <span class="divider-line"></span>
+                    <i class="fas fa-heart"></i>
+                    <span class="divider-line"></span>
+                </div>
+                <p class="section-subtitle">Kata-kata indah dari keluarga dan sahabat</p>
+            </div>
+            
+            <div class="wishes-container" id="wishesContainer">
+                <!-- Wishes will be loaded here -->
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <div class="logo-heart">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <h3>Andi & Siti</h3>
+                    <p>15 Maret 2026</p>
+                </div>
+                
+                <div class="footer-quote">
+                    <p>"Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang."</p>
+                    <p class="quote-source">QS. Ar-Rum: 21</p>
+                </div>
+                
+                <div class="footer-cta">
+                    <h4>Merupakan kehormatan bagi kami</h4>
+                    <p>Atas kehadiran dan doa restu Bapak/Ibu/Saudara/i</p>
+                    <a href="#rsvp" class="btn-rsvp-footer">
+                        <i class="fas fa-check-circle"></i> Konfirmasi Hadir
+                    </a>
+                </div>
+                
+                <div class="footer-signature">
+                    <div class="signature-line"></div>
+                    <h4>Kami Yang Berbahagia</h4>
+                    <h2>Keluarga Besar Andi & Siti</h2>
+                    <div class="signature-line"></div>
+                </div>
+                
+                <div class="footer-social">
+                    <a href="#" class="social-icon">
+                        <i class="fab fa-whatsapp"></i>
+                    </a>
+                    <a href="#" class="social-icon">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="#" class="social-icon">
+                        <i class="fas fa-envelope"></i>
+                    </a>
+                    <a href="#" class="social-icon">
+                        <i class="fas fa-phone"></i>
+                    </a>
+                </div>
+                
+                <div class="footer-credits">
+                    <p>© 2026 Undangan Pernikahan Andi & Siti. Dibuat dengan ❤️ menggunakan teknologi web modern.</p>
+                    <p><a href="index.html" class="back-link">Kembali ke Halaman Cover</a></p>
+                </div>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- Back to Top -->
+    <button class="back-to-top" id="backToTop">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+    
+    <!-- Audio Player -->
+    <audio id="backgroundAudio" loop preload="auto">
+        <source src="assets/audio/song1.mp3" type="audio/mpeg">
+    </audio>
+    
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 800,
+            once: true,
+            offset: 100,
+            disable: window.innerWidth < 768
+        });
+        
+        // Mark page as loaded
+        function markAsLoaded() {
+            document.body.classList.add('loaded');
+            setTimeout(() => {
+                document.getElementById('loadingScreen').style.display = 'none';
+            }, 300);
+        }
+        
+        // Load gallery automatically
+        function loadGallery() {
+            console.log('Memuat galeri...');
+            
+            const galleryGrid = document.getElementById('galleryGrid');
+            if (!galleryGrid) {
+                console.error('Gallery grid tidak ditemukan!');
+                return;
+            }
+            
+            // Data gallery dengan fallback images
+            const galleryData = [
+                {
+                    image: 'assets/images/gallery/prewedding1.jpg',
+                    thumb: 'assets/images/gallery/prewedding1.jpg',
+                    title: 'Momen Pre-Wedding',
+                    description: 'Foto di taman bunga yang indah',
+                    category: 'prewedding'
+                },
+                {
+                    image: 'assets/images/gallery/prewedding2.jpg',
+                    thumb: 'assets/images/gallery/prewedding2.jpg',
+                    title: 'Sesi Foto Formal',
+                    description: 'Di studio foto profesional',
+                    category: 'prewedding'
+                },
+                {
+                    image: 'assets/images/gallery/engagement1.jpg',
+                    thumb: 'assets/images/gallery/engagement1.jpg',
+                    title: 'Malam Pertunangan',
+                    description: 'Acara lamaran yang romantis',
+                    category: 'engagement'
+                },
+                {
+                    image: 'assets/images/gallery/couple1.jpg',
+                    thumb: 'assets/images/gallery/couple1.jpg',
+                    title: 'Bersama di Pantai',
+                    description: 'Liburan pertama kami bersama',
+                    category: 'couple'
+                },
+                {
+                    image: 'assets/images/gallery/couple2.jpg',
+                    thumb: 'assets/images/gallery/couple2.jpg',
+                    title: 'Momen Spontan',
+                    description: 'Candaan dan kebahagiaan kami',
+                    category: 'couple'
+                },
+                {
+                    image: 'assets/images/gallery/prewedding3.jpg',
+                    thumb: 'assets/images/gallery/prewedding3.jpg',
+                    title: 'Foto Klasik',
+                    description: 'Gaya vintage yang elegan',
+                    category: 'prewedding'
+                }
+            ];
+            
+            // Fallback images dari Unsplash
+            const fallbackImages = [
+                'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80',
+                'https://images.unsplash.com/photo-1519741497674-611481863552?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80',
+                'https://images.unsplash.com/photo-1465495976277-4387d4b0e4a6?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80',
+                'https://images.unsplash.com/photo-1539635278303-d4002c07eae3?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80',
+                'https://images.unsplash.com/photo-1544716278-e513176f20b5?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80',
+                'https://images.unsplash.com/photo-1519225421980-715cb0215aed?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80'
+            ];
+            
+            galleryGrid.innerHTML = '';
+            
+            galleryData.forEach((item, index) => {
+                const galleryItem = document.createElement('div');
+                galleryItem.className = `gallery-item ${item.category}`;
+                galleryItem.setAttribute('data-aos', 'fade-up');
+                galleryItem.setAttribute('data-animate', '');
+                galleryItem.dataset.index = index;
+                galleryItem.dataset.category = item.category;
+                
+                // Gunakan fallback jika foto lokal tidak ada
+                const imageUrl = item.image || fallbackImages[index % fallbackImages.length];
+                const thumbUrl = item.thumb || imageUrl;
+                
+                galleryItem.innerHTML = `
+                    <div class="gallery-img-wrapper">
+                        <img src="${thumbUrl}" 
+                             alt="${item.title}" 
+                             class="gallery-img" 
+                             loading="lazy"
+                             data-full="${imageUrl}"
+                             data-title="${item.title}"
+                             data-desc="${item.description}"
+                             onerror="this.src='${fallbackImages[index % fallbackImages.length]}'">
+                        <div class="gallery-overlay">
+                            <div class="gallery-caption">
+                                <h4>${item.title}</h4>
+                                <p>${item.description}</p>
+                            </div>
+                            <div class="gallery-zoom">
+                                <i class="fas fa-search-plus"></i>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                
+                galleryGrid.appendChild(galleryItem);
+            });
+            
+            console.log(`Gallery dimuat dengan ${galleryData.length} item`);
+            
+            // Inisialisasi filter dan lightbox
+            initGalleryFilter();
+            initLightbox();
+            
+            // Refresh AOS untuk item baru
+            setTimeout(() => {
+                AOS.refresh();
+            }, 500);
+        }
+        
+        // Initialize gallery filter
+        function initGalleryFilter() {
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            const galleryItems = document.querySelectorAll('.gallery-item');
+            
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    // Update active button
+                    filterBtns.forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    const filter = this.dataset.filter;
+                    
+                    // Filter items
+                    galleryItems.forEach(item => {
+                        const itemCategory = item.dataset.category;
+                        
+                        if (filter === 'all' || itemCategory === filter) {
+                            item.style.display = 'block';
+                            setTimeout(() => {
+                                item.style.opacity = '1';
+                                item.style.transform = 'scale(1)';
+                            }, 100);
+                        } else {
+                            item.style.opacity = '0';
+                            item.style.transform = 'scale(0.8)';
+                            setTimeout(() => {
+                                item.style.display = 'none';
+                            }, 300);
+                        }
+                    });
+                });
+            });
+        }
+        
+        // Initialize lightbox
+        function initLightbox() {
+            const galleryItems = document.querySelectorAll('.gallery-item');
+            const lightboxModal = document.getElementById('lightboxModal');
+            const lightboxImage = document.getElementById('lightboxImage');
+            const lightboxTitle = document.getElementById('lightboxTitle');
+            const lightboxDesc = document.getElementById('lightboxDesc');
+            const closeBtn = document.querySelector('.lightbox-close');
+            const prevBtn = document.querySelector('.lightbox-prev');
+            const nextBtn = document.querySelector('.lightbox-next');
+            
+            if (!lightboxModal || !lightboxImage) {
+                console.error('Lightbox elements not found!');
+                return;
+            }
+            
+            let currentIndex = 0;
+            let images = [];
+            
+            // Collect all images data
+            galleryItems.forEach((item, index) => {
+                const img = item.querySelector('.gallery-img');
+                if (img) {
+                    images.push({
+                        src: img.dataset.full || img.src,
+                        title: img.dataset.title || '',
+                        desc: img.dataset.desc || ''
+                    });
+                    
+                    // Add click event to image
+                    img.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        openLightbox(index);
+                    });
+                    
+                    // Add click event to overlay
+                    const overlay = item.querySelector('.gallery-overlay');
+                    if (overlay) {
+                        overlay.addEventListener('click', (e) => {
+                            e.stopPropagation();
+                            openLightbox(index);
+                        });
+                    }
+                }
+            });
+            
+            function openLightbox(index) {
+                currentIndex = index;
+                updateLightbox();
+                lightboxModal.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            }
+            
+            function updateLightbox() {
+                if (images[currentIndex]) {
+                    lightboxImage.src = images[currentIndex].src;
+                    lightboxTitle.textContent = images[currentIndex].title;
+                    lightboxDesc.textContent = images[currentIndex].desc;
+                }
+            }
+            
+            function closeLightbox() {
+                lightboxModal.classList.remove('active');
+                document.body.style.overflow = '';
+            }
+            
+            function nextImage() {
+                currentIndex = (currentIndex + 1) % images.length;
+                updateLightbox();
+            }
+            
+            function prevImage() {
+                currentIndex = (currentIndex - 1 + images.length) % images.length;
+                updateLightbox();
+            }
+            
+            // Event Listeners
+            if (closeBtn) closeBtn.addEventListener('click', closeLightbox);
+            if (prevBtn) prevBtn.addEventListener('click', prevImage);
+            if (nextBtn) nextBtn.addEventListener('click', nextImage);
+            
+            // Keyboard navigation
+            document.addEventListener('keydown', (e) => {
+                if (!lightboxModal.classList.contains('active')) return;
+                
+                switch(e.key) {
+                    case 'Escape':
+                        closeLightbox();
+                        break;
+                    case 'ArrowRight':
+                        nextImage();
+                        break;
+                    case 'ArrowLeft':
+                        prevImage();
+                        break;
+                }
+            });
+            
+            // Close on background click
+            lightboxModal.addEventListener('click', (e) => {
+                if (e.target === lightboxModal) {
+                    closeLightbox();
+                }
+            });
+        }
+        
+        // Start countdown
+        function startCountdown() {
+            const weddingDate = new Date('March 15, 2026 08:00:00').getTime();
+            const countdownElement = document.getElementById('countdown');
+            
+            if (!countdownElement) return;
+            
+            function updateCountdown() {
+                const now = new Date().getTime();
+                const timeLeft = weddingDate - now;
+                
+                if (timeLeft < 0) {
+                    countdownElement.innerHTML = `
+                        <div class="countdown-item">
+                            <div class="countdown-number">00</div>
+                            <div class="countdown-label">Hari</div>
+                        </div>
+                        <div class="countdown-item">
+                            <div class="countdown-number">00</div>
+                            <div class="countdown-label">Jam</div>
+                        </div>
+                        <div class="countdown-item">
+                            <div class="countdown-number">00</div>
+                            <div class="countdown-label">Menit</div>
+                        </div>
+                        <div class="countdown-item">
+                            <div class="countdown-number">00</div>
+                            <div class="countdown-label">Detik</div>
+                        </div>
+                    `;
+                    return;
+                }
+                
+                const days = Math.floor(timeLeft / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((timeLeft % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((timeLeft % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((timeLeft % (1000 * 60)) / 1000);
+                
+                countdownElement.innerHTML = `
+                    <div class="countdown-item">
+                        <div class="countdown-number">${days.toString().padStart(2, '0')}</div>
+                        <div class="countdown-label">Hari</div>
+                    </div>
+                    <div class="countdown-item">
+                        <div class="countdown-number">${hours.toString().padStart(2, '0')}</div>
+                        <div class="countdown-label">Jam</div>
+                    </div>
+                    <div class="countdown-item">
+                        <div class="countdown-number">${minutes.toString().padStart(2, '0')}</div>
+                        <div class="countdown-label">Menit</div>
+                    </div>
+                    <div class="countdown-item">
+                        <div class="countdown-number">${seconds.toString().padStart(2, '0')}</div>
+                        <div class="countdown-label">Detik</div>
+                    </div>
+                `;
+            }
+            
+            updateCountdown();
+            setInterval(updateCountdown, 1000);
+        }
+        
+        // Initialize navigation
+        function initNavigation() {
+            const nav = document.getElementById('mainNav');
+            const navLinks = document.querySelectorAll('.nav-link');
+            
+            if (nav) {
+                window.addEventListener('scroll', function() {
+                    if (window.pageYOffset > 100) {
+                        nav.style.background = 'rgba(255, 255, 255, 0.98)';
+                        nav.style.boxShadow = '0 5px 20px rgba(0, 0, 0, 0.1)';
+                    } else {
+                        nav.style.background = 'rgba(255, 255, 255, 0.95)';
+                        nav.style.boxShadow = 'none';
+                    }
+                });
+                
+                navLinks.forEach(link => {
+                    link.addEventListener('click', function(e) {
+                        e.preventDefault();
+                        const targetId = this.getAttribute('href');
+                        
+                        if (targetId === '#') return;
+                        
+                        const targetElement = document.querySelector(targetId);
+                        if (targetElement) {
+                            window.scrollTo({
+                                top: targetElement.offsetTop - 80,
+                                behavior: 'smooth'
+                            });
+                            
+                            navLinks.forEach(l => l.classList.remove('active'));
+                            this.classList.add('active');
+                        }
+                    });
+                });
+            }
+            
+            // Back to top
+            const backToTop = document.getElementById('backToTop');
+            if (backToTop) {
+                window.addEventListener('scroll', function() {
+                    if (window.pageYOffset > 300) {
+                        backToTop.classList.add('show');
+                    } else {
+                        backToTop.classList.remove('show');
+                    }
+                });
+                
+                backToTop.addEventListener('click', function() {
+                    window.scrollTo({
+                        top: 0,
+                        behavior: 'smooth'
+                    });
+                });
+            }
+        }
+        
+        // Initialize audio
+        function initAudio() {
+            const audio = document.getElementById('backgroundAudio');
+            const audioToggle = document.getElementById('audioToggle');
+            
+            if (!audio || !audioToggle) return;
+            
+            let isPlaying = false;
+            audio.volume = 0.3;
+            
+            audioToggle.addEventListener('click', function() {
+                if (isPlaying) {
+                    audio.pause();
+                    this.innerHTML = '<i class="fas fa-volume-mute"></i>';
+                    isPlaying = false;
+                } else {
+                    audio.play().then(() => {
+                        this.innerHTML = '<i class="fas fa-volume-up"></i>';
+                        isPlaying = true;
+                    }).catch(e => {
+                        console.log('Audio play prevented');
+                    });
+                }
+            });
+            
+            // Auto play on user interaction
+            document.addEventListener('click', function initAudioOnInteraction() {
+                if (!isPlaying) {
+                    audio.play().then(() => {
+                        isPlaying = true;
+                        audioToggle.innerHTML = '<i class="fas fa-volume-up"></i>';
+                    }).catch(e => {
+                        console.log('Autoplay prevented');
+                    });
+                }
+                document.removeEventListener('click', initAudioOnInteraction);
+            });
+        }
+        
+        // Map tabs
+        function initMapTabs() {
+            const mapTabs = document.querySelectorAll('.map-tab');
+            
+            mapTabs.forEach(tab => {
+                tab.addEventListener('click', function() {
+                    const location = this.dataset.location;
+                    
+                    mapTabs.forEach(t => t.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    document.querySelectorAll('.map-placeholder').forEach(map => {
+                        map.style.display = 'none';
+                    });
+                    
+                    const targetMap = document.getElementById(`map${location.charAt(0).toUpperCase() + location.slice(1)}`);
+                    if (targetMap) {
+                        targetMap.style.display = 'block';
+                    }
+                });
+            });
+        }
+        
+        // Guest counter
+        let guestCount = 1;
+        window.incrementGuest = function() {
+            if (guestCount < 10) {
+                guestCount++;
+                document.getElementById('guestCount').value = guestCount;
+            }
+        };
+        
+        window.decrementGuest = function() {
+            if (guestCount > 1) {
+                guestCount--;
+                document.getElementById('guestCount').value = guestCount;
+            }
+        };
+        
+        // Utility functions
+        window.copyText = function(text) {
+            navigator.clipboard.writeText(text).then(() => {
+                alert('Nomor rekening berhasil disalin!');
+            });
+        };
+        
+        window.openMap = function(type) {
+            const urls = {
+                akad: 'https://maps.google.com/?q=Masjid+Al-Ikhlas+Jakarta',
+                resepsi: 'https://maps.google.com/?q=Gedung+Balai+Kartini+Jakarta'
+            };
+            window.open(urls[type], '_blank');
+        };
+        
+        window.openDirections = function(type) {
+            const urls = {
+                akad: 'https://www.google.com/maps/dir//Masjid+Al-Ikhlas+Jakarta',
+                resepsi: 'https://www.google.com/maps/dir//Gedung+Balai+Kartini+Jakarta'
+            };
+            window.open(urls[type], '_blank');
+        };
+        
+        // Initialize when DOM is ready
+        document.addEventListener('DOMContentLoaded', function() {
+            // Mark as loaded
+            setTimeout(markAsLoaded, 600);
+            
+            // Load gallery automatically
+            loadGallery();
+            
+            // Load guest name
+            const urlParams = new URLSearchParams(window.location.search);
+            let guestName = urlParams.get('to');
+            if (!guestName || guestName.trim() === '') {
+                guestName = 'Bapak/Ibu/Saudara/i';
+            } else {
+                guestName = decodeURIComponent(guestName.replace(/\+/g, ' '));
+            }
+            
+            const guestGreeting = document.getElementById('guestGreeting');
+            if (guestGreeting) {
+                guestGreeting.textContent = `Halo, ${guestName}`;
+            }
+            
+            // Initialize other features
+            startCountdown();
+            initNavigation();
+            initAudio();
+            initMapTabs();
+            
+            // Load wishes
+            const wishesContainer = document.getElementById('wishesContainer');
+            if (wishesContainer) {
+                const wishesData = [
+                    {
+                        name: 'Budi Santoso',
+                        message: 'Selamat atas pernikahannya! Semoga menjadi keluarga yang sakinah mawaddah warahmah.',
+                        time: '2 hari lalu'
+                    },
+                    {
+                        name: 'Sakinah',
+                        message: 'Alhamdulillah, semoga pernikahan ini berkah dan membawa kebahagiaan selalu.',
+                        time: '1 minggu lalu'
+                    }
+                ];
+                
+                wishesContainer.innerHTML = '';
+                
+                wishesData.forEach(wish => {
+                    const wishElement = document.createElement('div');
+                    wishElement.className = 'wish-card';
+                    wishElement.setAttribute('data-aos', 'fade-up');
+                    wishElement.innerHTML = `
+                        <div class="wish-content">
+                            ${wish.message}
+                        </div>
+                        <div class="wish-author">
+                            <div class="author-info">
+                                <h4>${wish.name}</h4>
+                                <p>Tamu Undangan</p>
+                            </div>
+                            <div class="wish-time">${wish.time}</div>
+                        </div>
+                    `;
+                    
+                    wishesContainer.appendChild(wishElement);
+                });
+            }
+            
+            // Preload background image
+            const bgImage = document.getElementById('bgImage');
+            if (bgImage) {
+                const img = new Image();
+                img.src = 'assets/images/backgrounds/invitation-bg.jpg';
+                img.onload = function() {
+                    bgImage.style.opacity = '1';
+                };
+            }
+            
+            // Fallback: mark as loaded after max 1.5 seconds
+            setTimeout(markAsLoaded, 1500);
+        });
+        
+        // Handle form submission
+        document.getElementById('rsvpForm')?.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(this);
+            const attendance = formData.get('attendance');
+            const guestCount = formData.get('guestCount');
+            const message = formData.get('message');
+            
+            // Simpan ke localStorage (simulasi)
+            const rsvpData = {
+                attendance: attendance,
+                guestCount: guestCount,
+                message: message,
+                timestamp: new Date().toISOString()
+            };
+            
+            try {
+                localStorage.setItem('weddingRSVP', JSON.stringify(rsvpData));
+                alert('Konfirmasi kehadiran berhasil dikirim! Terima kasih.');
+                this.reset();
+                document.getElementById('guestCount').value = 1;
+                window.guestCount = 1;
+            } catch (e) {
+                alert('Konfirmasi berhasil! (Data disimpan secara lokal)');
+                this.reset();
+                document.getElementById('guestCount').value = 1;
+                window.guestCount = 1;
+            }
+        });
+    </script>
+</body>
+</html>

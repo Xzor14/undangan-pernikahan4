@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Undangan Pernikahan Digital Andi & Siti">
+    <title>Undangan Pernikahan - Andi & Siti</title>
+    
+    <!-- Preload critical resources -->
+    <link rel="preload" href="assets/images/backgrounds/cover-bg.jpg" as="image">
+    <link rel="preload" href="assets/audio/wedding-song.mp3" as="audio">
+    <link rel="preload" href="css/cover.css" as="style">
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600&family=Dancing+Script:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/cover.css">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="assets/images/favicon.ico">
+    
+    <style>
+        /* FAST LOADING ANIMATION */
+        .loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #0a2e1c 0%, #1a5c3a 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            transition: opacity 0.3s ease;
+        }
+        
+        .loading-container {
+            text-align: center;
+        }
+        
+        .loading-logo {
+            width: 100px;
+            height: 100px;
+            margin: 0 auto 30px;
+            position: relative;
+        }
+        
+        .loading-heart {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 50px;
+            color: #ffd700;
+            animation: heartBeat 1s ease-in-out infinite;
+        }
+        
+        .loading-ring {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 100px;
+            height: 100px;
+            border: 4px solid transparent;
+            border-top-color: #ffd700;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        
+        .loading-text {
+            color: white;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            letter-spacing: 2px;
+        }
+        
+        .loading-dots {
+            display: inline-block;
+            animation: dots 1.5s infinite;
+        }
+        
+        @keyframes heartBeat {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); }
+            50% { transform: translate(-50%, -50%) scale(1.1); }
+        }
+        
+        @keyframes spin {
+            to { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+        
+        @keyframes dots {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+        
+        /* Hide loading quickly */
+        body.loaded .loading-screen {
+            opacity: 0;
+            pointer-events: none;
+        }
+        
+        /* Initial page styles */
+        body {
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        body.loaded {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+    <!-- FAST Loading Screen -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="loading-container">
+            <div class="loading-logo">
+                <div class="loading-ring"></div>
+                <div class="loading-heart">
+                    <i class="fas fa-heart"></i>
+                </div>
+            </div>
+            <div class="loading-text">
+                Membuka Undangan<span class="loading-dots">...</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Background Image -->
+    <div class="background-image"></div>
+    
+    <!-- Overlay -->
+    <div class="background-overlay"></div>
+    
+    <!-- Particles Background -->
+    <div id="particles-js"></div>
+
+    <!-- Floral Border -->
+    <div class="floral-border top"></div>
+    <div class="floral-border right"></div>
+    <div class="floral-border bottom"></div>
+    <div class="floral-border left"></div>
+    
+    <!-- Floating Elements -->
+    <div class="floating-elements">
+        <div class="floating-element" style="top: 20%; left: 10%;">
+            <i class="fas fa-heart"></i>
+        </div>
+        <div class="floating-element" style="top: 30%; right: 15%;">
+            <i class="fas fa-star"></i>
+        </div>
+        <div class="floating-element" style="bottom: 40%; left: 20%;">
+            <i class="fas fa-moon"></i>
+        </div>
+        <div class="floating-element" style="bottom: 30%; right: 10%;">
+            <i class="fas fa-feather-alt"></i>
+        </div>
+    </div>
+    
+    <!-- Main Cover Content -->
+    <main class="cover-container">
+        <!-- Islamic Pattern Overlay -->
+        <div class="islamic-pattern"></div>
+        
+        <!-- Guest Name Section -->
+        <section class="guest-section">
+            <div class="guest-card">
+                <div class="guest-header">
+                    <p class="guest-label">Kepada Yth.</p>
+                    <h1 id="guestName" class="guest-name">Bapak/Ibu/Saudara/i</h1>
+                    <p class="guest-place">Di Tempat</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Wedding Info Section -->
+        <section class="wedding-info-section">
+            <div class="wedding-card">
+                <!-- Bismillah -->
+                <div class="bismillah-wrapper">
+                    <p class="bismillah-arabic">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+                    <p class="bismillah-translation">Dengan menyebut nama Allah Yang Maha Pengasih lagi Maha Penyayang</p>
+                </div>
+                
+                <!-- Title -->
+                <div class="title-wrapper">
+                    <h2 class="wedding-title">The Wedding Of</h2>
+                </div>
+                
+                <!-- Couple Names -->
+                <div class="couple-wrapper">
+                    <div class="couple-names">
+                        <span class="bride-name">Andi</span>
+                        <div class="heart-divider">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <span class="groom-name">Siti</span>
+                    </div>
+                </div>
+                
+                <!-- Date -->
+                <div class="date-wrapper">
+                    <p class="wedding-date">Sabtu, 15 Maret 2026</p>
+                </div>
+                
+                <!-- Open Invitation Button -->
+                <div class="button-wrapper">
+                    <button class="open-invitation-btn" onclick="openInvitation()">
+                        <span class="btn-text">Buka Undangan</span>
+                        <span class="btn-icon">
+                            <i class="fas fa-envelope-open"></i>
+                        </span>
+                        <div class="btn-shine"></div>
+                    </button>
+                </div>
+                
+                <!-- Scroll Indicator -->
+                <div class="scroll-indicator">
+                    <div class="mouse">
+                        <div class="wheel"></div>
+                    </div>
+                    <p class="scroll-text">Scroll untuk informasi</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Additional Info -->
+        <section class="additional-info">
+            <div class="info-grid">
+                <div class="info-card">
+                    <i class="fas fa-calendar-alt"></i>
+                    <h3>15 Maret 2027</h3>
+                    <p>Hari Pernikahan</p>
+                </div>
+                <div class="info-card">
+                    <i class="fas fa-clock"></i>
+                    <h3>08.00 WIB</h3>
+                    <p>Akad Nikah</p>
+                </div>
+                <div class="info-card">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <h3>Jakarta</h3>
+                    <p>Lokasi Acara</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Audio Control -->
+        <div class="audio-control" id="audioControl" onclick="toggleAudio()">
+            <i class="fas fa-volume-up" id="audioIcon"></i>
+            <div class="audio-wave">
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+        
+        <!-- Social Links -->
+        <div class="social-links">
+            <a href="#" class="social-link">
+                <i class="fab fa-whatsapp"></i>
+            </a>
+            <a href="#" class="social-link">
+                <i class="fab fa-instagram"></i>
+            </a>
+            <a href="#" class="social-link">
+                <i class="fas fa-envelope"></i>
+            </a>
+        </div>
+    </main>
+    
+    <!-- Background Music -->
+    <audio id="bgAudio" loop preload="auto">
+        <source src="assets/audio/song.mp3" type="audio/mpeg">
+    </audio>
+    
+    <!-- Scripts (Loading Optimized) -->
+    <script>
+        // FAST LOADING SCRIPT
+        (function() {
+            // Mark page as loaded
+            function markAsLoaded() {
+                document.body.classList.add('loaded');
+                document.getElementById('loadingScreen').style.opacity = '0';
+                setTimeout(() => {
+                    document.getElementById('loadingScreen').style.display = 'none';
+                }, 300);
+            }
+            
+            // Load guest name from URL
+            function loadGuestName() {
+                const urlParams = new URLSearchParams(window.location.search);
+                let guestName = urlParams.get('to');
+                
+                if (!guestName || guestName.trim() === '') {
+                    guestName = 'Bapak/Ibu/Saudara/i';
+                } else {
+                    guestName = decodeURIComponent(guestName.replace(/\+/g, ' '));
+                }
+                
+                const guestNameElement = document.getElementById('guestName');
+                if (guestNameElement) {
+                    // Fast typewriter effect
+                    guestNameElement.textContent = '';
+                    let i = 0;
+                    const typeSpeed = 30; // ms per character
+                    
+                    function typeWriter() {
+                        if (i < guestName.length) {
+                            guestNameElement.textContent += guestName.charAt(i);
+                            i++;
+                            setTimeout(typeWriter, typeSpeed);
+                        }
+                    }
+                    
+                    setTimeout(typeWriter, 500);
+                }
+                
+                // Save to localStorage
+                try {
+                    localStorage.setItem('weddingGuestName', guestName);
+                } catch (e) {
+                    console.log('LocalStorage not available');
+                }
+            }
+            
+            // Initialize particles with delay
+            function initParticles() {
+                setTimeout(() => {
+                    if (typeof particlesJS !== 'undefined') {
+                        particlesJS('particles-js', {
+                            particles: {
+                                number: { value: 40, density: { enable: true, value_area: 800 } },
+                                color: { value: "#ffd700" },
+                                shape: { type: "circle" },
+                                opacity: { value: 0.5, random: true },
+                                size: { value: 3, random: true },
+                                move: { enable: true, speed: 1 }
+                            }
+                        });
+                    }
+                }, 1000);
+            }
+            
+            // Open invitation
+         // GANTI fungsi openInvitation() yang ada dengan ini:
+window.openInvitation = function() {
+    const guestName = document.getElementById('guestName').textContent;
+    const encodedName = encodeURIComponent(guestName.replace(/ /g, '+'));
+    
+    // SIMPAN STATE MUSIK KE LOCALSTORAGE
+    const audio = document.getElementById('bgAudio');
+    if (audio) {
+        const audioState = {
+            volume: audio.volume,
+            currentTime: audio.currentTime,
+            playing: true,
+            timestamp: Date.now()
+        };
+        localStorage.setItem('audioState', JSON.stringify(audioState));
+    }
+    
+    // SIMPAN INFORMASI AUTO-PLAY
+    localStorage.setItem('musicAutoPlay', 'true');
+    localStorage.setItem('musicFromCover', 'true');
+    localStorage.setItem('lastInteraction', Date.now());
+    
+    // Animasi fade out
+    document.querySelector('.cover-container').style.animation = 'fadeOut 0.5s forwards';
+    
+    // Redirect dengan timeout minimal
+    setTimeout(() => {
+        window.location.href = `invitation.html?to=${encodedName}&autoplay=true&from=cover`;
+    }, 300);
+};
+            
+            // Audio control
+            let isAudioPlaying = false;
+            window.toggleAudio = function() {
+                const audio = document.getElementById('bgAudio');
+                const audioIcon = document.getElementById('audioIcon');
+                const audioControl = document.getElementById('audioControl');
+                
+                if (!audio) return;
+                
+                if (isAudioPlaying) {
+                    audio.pause();
+                    audioIcon.className = 'fas fa-volume-mute';
+                    audioControl.classList.remove('playing');
+                    isAudioPlaying = false;
+                } else {
+                    audio.play().then(() => {
+                        audioIcon.className = 'fas fa-volume-up';
+                        audioControl.classList.add('playing');
+                        isAudioPlaying = true;
+                    }).catch(e => {
+                        console.log('Audio play prevented');
+                    });
+                }
+            };
+            
+            // Initialize on DOM ready
+            document.addEventListener('DOMContentLoaded', function() {
+                // Mark as loaded quickly
+                setTimeout(markAsLoaded, 800); // Reduced from 2000ms to 800ms
+                
+                // Load guest name
+                loadGuestName();
+                
+                // Initialize particles
+                initParticles();
+                
+                // Pre-load invitation page in background
+                const invitationLink = `invitation.html?to=${encodeURIComponent(
+                    localStorage.getItem('weddingGuestName') || 'Bapak/Ibu/Saudara/i'
+                )}`;
+                
+                // Create hidden iframe to preload
+                const preloader = document.createElement('iframe');
+                preloader.style.display = 'none';
+                preloader.src = invitationLink;
+                document.body.appendChild(preloader);
+                
+                // Auto play audio on user interaction
+                document.addEventListener('click', function initAudio() {
+                    const audio = document.getElementById('bgAudio');
+                    if (audio && !isAudioPlaying) {
+                        audio.volume = 0.3;
+                        audio.play().catch(e => console.log('Autoplay prevented'));
+                    }
+                    document.removeEventListener('click', initAudio);
+                });
+            });
+            
+            // Fallback: mark as loaded after max 2 seconds
+            setTimeout(markAsLoaded, 2000);
+        })();
+    </script>
+</body>
+</html>

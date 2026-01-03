@@ -1,0 +1,200 @@
+/* Particles.js Background */
+#particles-js {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    z-index: -1;
+    background: linear-gradient(135deg, #0a4d3c 0%, #1a7a5e 100%);
+}
+
+/* Ensure content is above particles */
+.cover-page,
+.hero-section,
+.event-section,
+.rsvp-section {
+    position: relative;
+    z-index: 2;
+}
+
+/* Overlay for better readability */
+.particle-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.1);
+    z-index: 1;
+}
+
+/* Particle containers for different sections */
+.particle-container {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+/* Specific particle styles for cover */
+.cover-particles {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+}
+
+/* Hero section particles */
+.hero-particles {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    opacity: 0.7;
+}
+
+/* Event section particles */
+.event-particles {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    opacity: 0.5;
+}
+
+/* RSVP section particles */
+.rsvp-particles {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    opacity: 0.6;
+}
+
+/* Floating decorative particles */
+.decorative-particle {
+    position: absolute;
+    pointer-events: none;
+    z-index: 1;
+    font-size: 20px;
+    color: var(--accent-gold);
+    opacity: 0.7;
+    animation: particleFloat 15s linear infinite;
+}
+
+@keyframes particleFloat {
+    0% {
+        transform: translateY(100vh) rotate(0deg);
+        opacity: 0;
+    }
+    10% {
+        opacity: 0.7;
+    }
+    90% {
+        opacity: 0.7;
+    }
+    100% {
+        transform: translateY(-100px) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* Particle shapes */
+.particle-circle {
+    border-radius: 50%;
+    background: var(--accent-gold);
+}
+
+.particle-star {
+    font-family: "Font Awesome 5 Free";
+    content: "\f005";
+}
+
+.particle-moon {
+    font-family: "Font Awesome 5 Free";
+    content: "\f186";
+}
+
+.particle-heart {
+    font-family: "Font Awesome 5 Free";
+    content: "\f004";
+}
+
+/* Particle size variations */
+.particle-small {
+    width: 3px;
+    height: 3px;
+}
+
+.particle-medium {
+    width: 5px;
+    height: 5px;
+}
+
+.particle-large {
+    width: 8px;
+    height: 8px;
+}
+
+/* Particle colors */
+.particle-gold {
+    background: var(--accent-gold);
+    color: var(--accent-gold);
+}
+
+.particle-white {
+    background: var(--white);
+    color: var(--white);
+}
+
+.particle-green {
+    background: var(--primary-green);
+    color: var(--primary-green);
+}
+
+/* Particle animation delays */
+.delay-1 { animation-delay: 0s; }
+.delay-2 { animation-delay: 1s; }
+.delay-3 { animation-delay: 2s; }
+.delay-4 { animation-delay: 3s; }
+.delay-5 { animation-delay: 4s; }
+
+/* Particle animation durations */
+.duration-slow { animation-duration: 20s; }
+.duration-medium { animation-duration: 15s; }
+.duration-fast { animation-duration: 10s; }
+
+/* Interactive particle effects */
+.particle-interactive {
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+.particle-interactive:hover {
+    transform: scale(1.5);
+}
+
+/* Particle trails */
+.particle-trail {
+    position: absolute;
+    width: 100px;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--accent-gold), transparent);
+    opacity: 0.3;
+}
+
+/* Particle connections */
+.particle-connection {
+    position: absolute;
+    height: 1px;
+    background: rgba(255, 215, 0, 0.2);
+    transform-origin: left center;
+}
+
+/* Responsive particle adjustments */
+@media (max-width: 768px) {
+    #particles-js {
+        opacity: 0.8;
+    }
+    
+    .decorative-particle {
+        font-size: 16px;
+    }
+}

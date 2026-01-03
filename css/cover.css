@@ -1,0 +1,907 @@
+/* ===== VARIABLES ===== */
+:root {
+    --primary-color: #0a2e1c;
+    --secondary-color: #1a5c3a;
+    --accent-color: #ffd700;
+    --light-accent: #ffed4e;
+    --cream: #f5f5dc;
+    --white: #ffffff;
+    --black: #0a0a0a;
+    --gold-gradient: linear-gradient(45deg, #ffd700, #ffed4e);
+    --green-gradient: linear-gradient(135deg, #0a2e1c 0%, #1a5c3a 100%);
+    --shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* ===== RESET & BASE ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: var(--black);
+    color: var(--white);
+    overflow-x: hidden;
+    min-height: 100vh;
+    position: relative;
+}
+
+/* ===== BACKGROUND IMAGE ===== */
+.background-image {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('../assets/images/backgrounds/cover-bg.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    z-index: -3;
+    animation: fadeIn 1s ease-out;
+}
+
+/* Fallback jika gambar belum load */
+.background-image::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--green-gradient);
+    opacity: 0;
+    transition: opacity 0.5s ease;
+}
+
+.background-image.loaded::before {
+    opacity: 0;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.background-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        135deg,
+        rgba(10, 46, 28, 0.85) 0%,
+        rgba(26, 92, 58, 0.75) 50%,
+        rgba(10, 46, 28, 0.9) 100%
+    );
+    z-index: -2;
+}
+
+/* ===== PARTICLES ===== */
+#particles-js {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    z-index: -1;
+    opacity: 0.3;
+}
+
+/* ===== FLORAL BORDERS ===== */
+.floral-border {
+    position: fixed;
+    background: var(--accent-color);
+    opacity: 0.1;
+    z-index: 1;
+}
+
+.floral-border.top {
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 80px;
+    background: linear-gradient(to right, transparent, var(--accent-color), transparent);
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 100'%3E%3Cpath d='M0,50 Q250,0 500,50 T1000,50' fill='none' stroke='white' stroke-width='2'/%3E%3C/svg%3E");
+    mask-size: 1000px 100px;
+    mask-repeat: repeat-x;
+}
+
+.floral-border.right {
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 80px;
+    background: linear-gradient(to bottom, transparent, var(--accent-color), transparent);
+}
+
+.floral-border.bottom {
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 80px;
+    background: linear-gradient(to right, transparent, var(--accent-color), transparent);
+}
+
+.floral-border.left {
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 80px;
+    background: linear-gradient(to bottom, transparent, var(--accent-color), transparent);
+}
+
+/* ===== ISLAMIC PATTERN ===== */
+.islamic-pattern {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('../assets/images/backgrounds/pattern.png');
+    background-size: 300px;
+    opacity: 0.1;
+    z-index: 0;
+}
+
+/* ===== FLOATING ELEMENTS ===== */
+.floating-elements {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.floating-element {
+    position: absolute;
+    color: var(--accent-color);
+    font-size: 24px;
+    opacity: 0.3;
+    animation: float 6s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-20px) rotate(10deg); }
+}
+
+/* ===== MAIN CONTAINER ===== */
+.cover-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 20px;
+    position: relative;
+    z-index: 2;
+    animation: slideUp 0.8s ease-out;
+}
+
+@keyframes slideUp {
+    from { 
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to { 
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeOut {
+    from { opacity: 1; transform: scale(1); }
+    to { opacity: 0; transform: scale(0.95); }
+}
+
+/* ===== GUEST SECTION ===== */
+.guest-section {
+    margin-bottom: 60px;
+    animation: fadeInDown 0.8s ease-out 0.3s both;
+}
+
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.guest-card {
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(20px);
+    border-radius: 30px;
+    padding: 40px;
+    border: 1px solid rgba(255, 215, 0, 0.2);
+    box-shadow: 
+        0 20px 40px rgba(0, 0, 0, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    max-width: 600px;
+    margin: 0 auto;
+    position: relative;
+    overflow: hidden;
+    border-top: 4px solid var(--accent-color);
+}
+
+.guest-label {
+    font-size: 1.2rem;
+    color: var(--accent-color);
+    margin-bottom: 10px;
+    text-align: center;
+    font-weight: 500;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.guest-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.5rem;
+    font-weight: 700;
+    text-align: center;
+    margin: 20px 0;
+    background: var(--gold-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+    min-height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.guest-place {
+    font-size: 1.3rem;
+    text-align: center;
+    color: rgba(255, 255, 255, 0.9);
+    margin-top: 30px;
+    font-style: italic;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+/* ===== WEDDING INFO ===== */
+.wedding-info-section {
+    margin: 80px 0;
+    animation: fadeInUp 0.8s ease-out 0.6s both;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.wedding-card {
+    background: rgba(10, 30, 20, 0.7);
+    backdrop-filter: blur(30px);
+    border-radius: 40px;
+    padding: 60px 40px;
+    border: 1px solid rgba(255, 215, 0, 0.3);
+    box-shadow: 
+        0 20px 60px rgba(0, 0, 0, 0.4),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    position: relative;
+    overflow: hidden;
+}
+
+.wedding-card::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255,215,0,0.1) 0%, transparent 70%);
+    animation: rotate 20s linear infinite;
+}
+
+@keyframes rotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* Bismillah */
+.bismillah-wrapper {
+    margin-bottom: 40px;
+    text-align: center;
+}
+
+.bismillah-arabic {
+    font-size: 3rem;
+    color: var(--accent-color);
+    margin-bottom: 15px;
+    font-weight: 600;
+    text-shadow: 
+        0 5px 15px rgba(255, 215, 0, 0.3),
+        0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.bismillah-translation {
+    font-size: 1.1rem;
+    color: rgba(255, 255, 255, 0.9);
+    max-width: 500px;
+    margin: 0 auto;
+    line-height: 1.6;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+/* Title */
+.title-wrapper {
+    margin-bottom: 30px;
+}
+
+.wedding-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    font-weight: 300;
+    text-align: center;
+    color: rgba(255, 255, 255, 0.95);
+    letter-spacing: 8px;
+    text-transform: uppercase;
+    position: relative;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.wedding-title::before,
+.wedding-title::after {
+    content: '✦';
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--accent-color);
+    font-size: 1.5rem;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.wedding-title::before { left: 30%; }
+.wedding-title::after { right: 30%; }
+
+/* Couple Names */
+.couple-wrapper {
+    margin: 50px 0;
+}
+
+.couple-names {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 40px;
+}
+
+.bride-name,
+.groom-name {
+    font-family: 'Dancing Script', cursive;
+    font-size: 5rem;
+    font-weight: 700;
+    color: var(--white);
+    position: relative;
+    padding: 0 20px;
+    text-shadow: 
+        0 5px 15px rgba(0, 0, 0, 0.5),
+        0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.bride-name::before,
+.groom-name::before {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: var(--gold-gradient);
+    transform: scaleX(0);
+    transition: transform 0.3s ease;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.bride-name:hover::before,
+.groom-name:hover::before {
+    transform: scaleX(1);
+}
+
+.heart-divider {
+    font-size: 3rem;
+    color: var(--accent-color);
+    animation: heartbeat 1.5s infinite;
+    position: relative;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.heart-divider::before,
+.heart-divider::after {
+    content: '✦';
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--accent-color);
+    font-size: 1.2rem;
+    opacity: 0.7;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.heart-divider::before { left: -30px; }
+.heart-divider::after { right: -30px; }
+
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+}
+
+/* Date */
+.date-wrapper {
+    margin: 40px 0;
+}
+
+.wedding-date {
+    font-size: 1.8rem;
+    text-align: center;
+    color: var(--accent-color);
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 15px 30px;
+    border: 2px solid rgba(255, 215, 0, 0.3);
+    border-radius: 50px;
+    display: inline-block;
+    position: relative;
+    overflow: hidden;
+    background: rgba(0, 0, 0, 0.2);
+    backdrop-filter: blur(10px);
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+    box-shadow: 
+        0 5px 15px rgba(0, 0, 0, 0.2),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.wedding-date::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 215, 0, 0.1), transparent);
+    transition: left 0.5s ease;
+}
+
+.wedding-date:hover::before {
+    left: 100%;
+}
+
+/* Open Button */
+.button-wrapper {
+    margin: 60px 0 40px;
+    text-align: center;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.02); }
+}
+
+.open-invitation-btn {
+    background: var(--gold-gradient);
+    color: var(--primary-color);
+    border: none;
+    padding: 20px 50px;
+    font-size: 1.3rem;
+    font-weight: 600;
+    border-radius: 50px;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: var(--transition);
+    display: inline-flex;
+    align-items: center;
+    gap: 15px;
+    box-shadow: 
+        0 10px 30px rgba(255, 215, 0, 0.3),
+        0 5px 15px rgba(0, 0, 0, 0.2);
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+.open-invitation-btn:hover {
+    transform: translateY(-5px);
+    box-shadow: 
+        0 15px 40px rgba(255, 215, 0, 0.4),
+        0 8px 20px rgba(0, 0, 0, 0.3);
+}
+
+.open-invitation-btn:active {
+    transform: translateY(-2px);
+}
+
+.btn-text {
+    position: relative;
+    z-index: 2;
+}
+
+.btn-icon {
+    font-size: 1.5rem;
+    position: relative;
+    z-index: 2;
+}
+
+.btn-shine {
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(
+        45deg,
+        transparent 30%,
+        rgba(255, 255, 255, 0.3) 50%,
+        transparent 70%
+    );
+    transform: rotate(45deg);
+    animation: shine 3s infinite;
+}
+
+@keyframes shine {
+    0% { transform: translateX(-100%) rotate(45deg); }
+    100% { transform: translateX(100%) rotate(45deg); }
+}
+
+/* Scroll Indicator */
+.scroll-indicator {
+    text-align: center;
+    margin-top: 50px;
+}
+
+.mouse {
+    width: 34px;
+    height: 55px;
+    border: 2px solid var(--accent-color);
+    border-radius: 20px;
+    margin: 0 auto 15px;
+    position: relative;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.wheel {
+    width: 4px;
+    height: 10px;
+    background: var(--accent-color);
+    border-radius: 2px;
+    position: absolute;
+    top: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    animation: scroll 2s infinite;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+@keyframes scroll {
+    0% {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+    }
+    100% {
+        opacity: 0;
+        transform: translateX(-50%) translateY(20px);
+    }
+}
+
+.scroll-text {
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 0.9rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+/* ===== ADDITIONAL INFO ===== */
+.additional-info {
+    margin: 60px 0;
+    animation: fadeIn 0.8s ease-out 0.9s both;
+}
+
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.info-card {
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(20px);
+    border-radius: 20px;
+    padding: 30px;
+    text-align: center;
+    border: 1px solid rgba(255, 215, 0, 0.1);
+    transition: var(--transition);
+    position: relative;
+    overflow: hidden;
+    box-shadow: 
+        0 10px 30px rgba(0, 0, 0, 0.2),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.info-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(45deg, transparent, rgba(255, 215, 0, 0.05), transparent);
+    transform: translateX(-100%);
+    transition: transform 0.6s ease;
+}
+
+.info-card:hover::before {
+    transform: translateX(100%);
+}
+
+.info-card:hover {
+    transform: translateY(-10px);
+    border-color: rgba(255, 215, 0, 0.3);
+    box-shadow: 
+        0 15px 40px rgba(0, 0, 0, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.info-card i {
+    font-size: 2.5rem;
+    color: var(--accent-color);
+    margin-bottom: 20px;
+    display: block;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.info-card h3 {
+    font-size: 1.8rem;
+    margin-bottom: 10px;
+    color: var(--white);
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.info-card p {
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 1rem;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+/* ===== AUDIO CONTROL ===== */
+.audio-control {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 60px;
+    height: 60px;
+    background: rgba(10, 30, 20, 0.8);
+    backdrop-filter: blur(20px);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    border: 1px solid rgba(255, 215, 0, 0.3);
+    transition: var(--transition);
+    z-index: 100;
+    box-shadow: 
+        0 10px 30px rgba(0, 0, 0, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.audio-control:hover {
+    transform: scale(1.1);
+    background: rgba(255, 215, 0, 0.1);
+    border-color: rgba(255, 215, 0, 0.5);
+    box-shadow: 
+        0 15px 40px rgba(255, 215, 0, 0.2),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.audio-control.playing {
+    background: rgba(255, 215, 0, 0.2);
+    border-color: var(--accent-color);
+}
+
+.audio-control i {
+    font-size: 1.5rem;
+    color: var(--accent-color);
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.audio-wave {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.audio-control.playing .audio-wave {
+    opacity: 1;
+}
+
+.audio-wave span {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    border: 2px solid var(--accent-color);
+    border-radius: 50%;
+    animation: wave 1.5s linear infinite;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.audio-wave span:nth-child(1) { width: 100%; height: 100%; animation-delay: 0s; }
+.audio-wave span:nth-child(2) { width: 120%; height: 120%; animation-delay: 0.3s; }
+.audio-wave span:nth-child(3) { width: 140%; height: 140%; animation-delay: 0.6s; }
+.audio-wave span:nth-child(4) { width: 160%; height: 160%; animation-delay: 0.9s; }
+.audio-wave span:nth-child(5) { width: 180%; height: 180%; animation-delay: 1.2s; }
+
+@keyframes wave {
+    0% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(0.5);
+    }
+    100% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(1.5);
+    }
+}
+
+/* ===== SOCIAL LINKS ===== */
+.social-links {
+    position: fixed;
+    bottom: 30px;
+    left: 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    z-index: 100;
+}
+
+.social-link {
+    width: 50px;
+    height: 50px;
+    background: rgba(10, 30, 20, 0.8);
+    backdrop-filter: blur(20px);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--accent-color);
+    font-size: 1.3rem;
+    text-decoration: none;
+    border: 1px solid rgba(255, 215, 0, 0.3);
+    transition: var(--transition);
+    box-shadow: 
+        0 5px 15px rgba(0, 0, 0, 0.2),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.social-link:hover {
+    transform: translateY(-5px) scale(1.1);
+    background: rgba(255, 215, 0, 0.1);
+    border-color: rgba(255, 215, 0, 0.5);
+    color: var(--light-accent);
+    box-shadow: 
+        0 10px 25px rgba(255, 215, 0, 0.2),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+    .guest-name {
+        font-size: 2.5rem;
+        min-height: 60px;
+    }
+    
+    .bismillah-arabic {
+        font-size: 2.2rem;
+    }
+    
+    .couple-names {
+        flex-direction: column;
+        gap: 20px;
+    }
+    
+    .bride-name,
+    .groom-name {
+        font-size: 3.5rem;
+    }
+    
+    .heart-divider {
+        transform: rotate(90deg);
+    }
+    
+    .wedding-title {
+        font-size: 1.8rem;
+        letter-spacing: 4px;
+    }
+    
+    .wedding-title::before,
+    .wedding-title::after {
+        display: none;
+    }
+    
+    .info-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .floral-border {
+        display: none;
+    }
+    
+    .cover-container {
+        padding: 20px;
+    }
+    
+    .wedding-card {
+        padding: 40px 20px;
+        border-radius: 25px;
+    }
+    
+    .open-invitation-btn {
+        padding: 15px 30px;
+        font-size: 1.1rem;
+    }
+    
+    .background-image {
+        background-attachment: scroll;
+    }
+}
+
+@media (max-width: 480px) {
+    .guest-name {
+        font-size: 2rem;
+        min-height: 50px;
+    }
+    
+    .bismillah-arabic {
+        font-size: 1.8rem;
+    }
+    
+    .bride-name,
+    .groom-name {
+        font-size: 2.8rem;
+    }
+    
+    .wedding-date {
+        font-size: 1.4rem;
+        padding: 10px 20px;
+    }
+    
+    .social-links {
+        flex-direction: row;
+        bottom: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+    }
+    
+    .audio-control {
+        bottom: 20px;
+        right: 20px;
+    }
+    
+    .info-card {
+        padding: 20px;
+    }
+    
+    .info-card h3 {
+        font-size: 1.5rem;
+    }
+}

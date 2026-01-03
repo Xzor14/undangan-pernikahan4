@@ -1,0 +1,154 @@
+/* Custom AOS Animations */
+
+[data-aos] {
+    pointer-events: none;
+}
+
+[data-aos].aos-animate {
+    pointer-events: auto;
+}
+
+/* Custom animations */
+[data-aos="fade-up-slow"] {
+    transform: translateY(100px);
+    opacity: 0;
+    transition-property: transform, opacity;
+}
+
+[data-aos="fade-up-slow"].aos-animate {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+[data-aos="zoom-in-slow"] {
+    transform: scale(0.8);
+    opacity: 0;
+    transition-property: transform, opacity;
+}
+
+[data-aos="zoom-in-slow"].aos-animate {
+    transform: scale(1);
+    opacity: 1;
+}
+
+[data-aos="slide-left"] {
+    transform: translateX(100px);
+    opacity: 0;
+    transition-property: transform, opacity;
+}
+
+[data-aos="slide-left"].aos-animate {
+    transform: translateX(0);
+    opacity: 1;
+}
+
+[data-aos="slide-right"] {
+    transform: translateX(-100px);
+    opacity: 0;
+    transition-property: transform, opacity;
+}
+
+[data-aos="slide-right"].aos-animate {
+    transform: translateX(0);
+    opacity: 1;
+}
+
+/* Stagger animations */
+[data-aos-delay="100"] {
+    transition-delay: 100ms;
+}
+
+[data-aos-delay="200"] {
+    transition-delay: 200ms;
+}
+
+[data-aos-delay="300"] {
+    transition-delay: 300ms;
+}
+
+[data-aos-delay="400"] {
+    transition-delay: 400ms;
+}
+
+[data-aos-delay="500"] {
+    transition-delay: 500ms;
+}
+
+[data-aos-delay="600"] {
+    transition-delay: 600ms;
+}
+
+[data-aos-delay="700"] {
+    transition-delay: 700ms;
+}
+
+[data-aos-delay="800"] {
+    transition-delay: 800ms;
+}
+
+[data-aos-delay="900"] {
+    transition-delay: 900ms;
+}
+
+[data-aos-delay="1000"] {
+    transition-delay: 1000ms;
+}
+
+/* Duration modifiers */
+[data-aos-duration="500"] {
+    transition-duration: 500ms;
+}
+
+[data-aos-duration="600"] {
+    transition-duration: 600ms;
+}
+
+[data-aos-duration="700"] {
+    transition-duration: 700ms;
+}
+
+[data-aos-duration="800"] {
+    transition-duration: 800ms;
+}
+
+[data-aos-duration="900"] {
+    transition-duration: 900ms;
+}
+
+[data-aos-duration="1000"] {
+    transition-duration: 1000ms;
+}
+
+[data-aos-duration="1200"] {
+    transition-duration: 1200ms;
+}
+
+[data-aos-duration="1500"] {
+    transition-duration: 1500ms;
+}
+
+[data-aos-duration="2000"] {
+    transition-duration: 2000ms;
+}
+
+/* Easing functions */
+[data-aos-easing="ease-in-out"] {
+    transition-timing-function: ease-in-out;
+}
+
+[data-aos-easing="ease-out-cubic"] {
+    transition-timing-function: cubic-bezier(0.215, 0.61, 0.355, 1);
+}
+
+[data-aos-easing="ease-out-back"] {
+    transition-timing-function: cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* Animation triggers */
+@media screen and (max-width: 768px) {
+    [data-aos] {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+    }
+}
